@@ -1,18 +1,17 @@
 #include <Arduino.h>
+#include <Wire.h>
+#include "CO2_sensor.h"
 
-// put function declarations here:
-int myFunction(int, int);
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+  Serial.begin(115200);
+  Wire.begin(21,22);
+  setupSCD30();
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-}
-
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+  int co2_ppmValue = get_CO2_level();
+  if(co2_ppmValue != -1){
+    Serial.println(co2_ppmValue);
+  }
 }
