@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include "CO2_sensor.h"
+#include "Motion_sensor.h"
 #include "climate.h"
 #include "RGB_LED.h"
 
@@ -10,7 +11,7 @@ void setup() {
   Wire.begin(21,22);
   setupSCD30();
   setupRGB();
-  
+  setupGyro();
 
   // Climate component (climate.cpp): AHT20 on the same I2C bus (address 0x38)
   if (climate_init()) {
@@ -25,6 +26,7 @@ void loop() {
   if(co2_ppmValue != -1){
     Serial.println(co2_ppmValue);
   }
+  gyroLoop();
 
   // Climate component: new temperature + humidity every 10 s (FR4, FR5)
   if (climate_update()) {
