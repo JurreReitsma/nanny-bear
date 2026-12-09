@@ -1,11 +1,8 @@
 #include <Arduino.h>
-#include <Wire.h>
 #include <Adafruit_AHTX0.h>
 #include "climate.h"
 
 static const unsigned long CLIMATE_INTERVAL_MS = 10000; // FR4: every 10 s
-static const int CLIMATE_SDA_PIN = 21;                  // I2C data wire
-static const int CLIMATE_SCL_PIN = 22;                  // I2C clock wire
 
 // "static" = only this file can see these variables
 static Adafruit_AHTX0 aht;               // the sensor object from the library
@@ -18,7 +15,6 @@ static float last_humidity_pct = 0.0f;   // last humidity in %RH
 
 bool climate_init(void)
 {
-    Wire.begin(CLIMATE_SDA_PIN, CLIMATE_SCL_PIN); // start the I2C bus
     sensor_found = aht.begin();                   // look for the AHT20 at 0x38
     return sensor_found;
 }

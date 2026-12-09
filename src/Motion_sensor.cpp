@@ -7,7 +7,7 @@
 // ★ NOWE: definicje pinów
 #define SDA_PIN  21   // D21 -> GY-87 SDA
 #define SCL_PIN  22   // D22 -> GY-87 SCL
-#define INT_PIN  12   // D4  <- GY-87 INTA
+#define INT_PIN  12   // D4  <- GY-87 INTA (change the pin, seems this pin is not good to be using!!!)
 
 
 Adafruit_MPU6050 mpu;
