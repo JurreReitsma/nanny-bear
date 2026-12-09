@@ -2,12 +2,15 @@
 #include <Wire.h>
 #include "CO2_sensor.h"
 #include "climate.h"
+#include "RGB_LED.h"
 
 
 void setup() {
   Serial.begin(115200);
   Wire.begin(21,22);
   setupSCD30();
+  setupRGB();
+  
 
   // Climate component (climate.cpp): AHT20 on the same I2C bus (address 0x38)
   if (climate_init()) {
@@ -31,4 +34,6 @@ void loop() {
       Serial.printf("Temperature: %.1f C   Humidity: %.1f %%\n", temp_c, humidity_pct);
     }
   }
+
+  RGBLoop();
 }
