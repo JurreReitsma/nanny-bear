@@ -7,7 +7,7 @@
 // ★ NOWE: definicje pinów
 #define SDA_PIN  21   // D21 -> GY-87 SDA
 #define SCL_PIN  22   // D22 -> GY-87 SCL
-#define INT_PIN   4   // D4  <- GY-87 INTA
+#define INT_PIN  12   // D4  <- GY-87 INTA
 
 
 Adafruit_MPU6050 mpu;
@@ -23,9 +23,6 @@ void setupGyro(void) {
   // ── 3. Czujnik ──
   if (!mpu.begin()) {
     Serial.println("Failed to find MPU6050 chip");
-    while (1) {
-      delay(10);
-    }
   }
   Serial.println("MPU6050 Found!");
 
