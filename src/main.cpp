@@ -2,6 +2,7 @@
 #include <Wire.h>
 #include "CO2_sensor.h"
 #include "Motion_sensor.h"
+#include "climate.h"
 
 
 void setup() {
@@ -9,6 +10,13 @@ void setup() {
   Wire.begin(21,22);
   setupSCD30();
   setupGyro();
+
+  // Climate component (climate.cpp): AHT20 on the same I2C bus (address 0x38)
+  if (climate_init()) {
+    Serial.println("AHT20 found");
+  } else {
+    Serial.println("AHT20 NOT found");
+  }
 }
 
 void loop() {
@@ -17,4 +25,13 @@ void loop() {
     Serial.println(co2_ppmValue);
   }
   gyroLoop();
+
+  // Climate component: new temperature + humidity every 10 s (FR4, FR5)
+  if (climate_update()) {
+    float temp_c;
+    float humidity_pct;
+    if (climate_read(&temp_c, &humidity_pct)) {
+      Serial.printf("Temperature: %.1f C   Humidity: %.1f %%\n", temp_c, humidity_pct);
+    }
+  }
 }
